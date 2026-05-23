@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Machado de Assis — O Bruxo do Cosme Velho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --parchment: #ede5d0;
+      --ink: #1a1410;
+      --sepia: #7a5c3a;
+      --gold: #c49a2e;
+      --rust: #8b3a1e;
+      --shadow: #2d1f10;
+      --muted: #6b5940;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 70px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      background: var(--ink);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      z-index: 3;
+    }
+
+    .eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.25em;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 16px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+
+    .hero-dates {
+      display: flex;
+      gap: 40px;
+      opacity: 0;
+      animation: fadeUp 1s 0.8s forwards;
+    }
+
+    .hero-dates .date-item {
+      border-top: 2px solid var(--gold);
+      padding-top: 12px;
+    }
+
+    .date-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.15em;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .date-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0.7;
+      mix-blend-mode: multiply;
+      filter: sepia(60%) contrast(1.1);
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(193,154,46,0.2) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .portrait-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #2d1f10 0%, #7a5c3a 50%, #c49a2e22 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+    }
+
+    .portrait-silhouette {
+      font-size: 220px;
+      opacity: 0.15;
+      line-height: 1;
+      filter: blur(1px);
+    }
+
+    .portrait-ornament {
+      position: absolute;
+      inset: 30px;
+      border: 1px solid rgba(196,154,46,0.3);
+      pointer-events: none;
+    }
+
+    .portrait-ornament::before,
+    .portrait-ornament::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      opacity: 0.5;
+      font-size: 1rem;
+    }
+
+    .portrait-ornament::before { top: -0.6em; left: 50%; transform: translateX(-50%); }
+    .portrait-ornament::after  { bottom: -0.6em; left: 50%; transform: translateX(-50%); }
+
+    .portrait-quote {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-style: italic;
+      color: var(--cream);
+      font-size: 0.95rem;
+      text-align: center;
+      width: 80%;
+      opacity: 0.7;
+      line-height: 1.5;
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 70px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      font-family: 'Bebas Neue', sans-serif;
+      animation: fadeUp 1s 1.2s both;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      animation: growLine 1s 1.5s both;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.3em;
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 40px;
+      color: var(--ink);
+    }
+
+    .section-title em { color: var(--rust); font-style: italic; }
+
+    /* ── VIDA ── */
+    .vida {
+      background: var(--ink);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vida::before {
+      content: '"M"';
+      position: absolute;
+      right: -60px;
+      top: -40px;
+      font-family: 'Playfair Display', serif;
+      font-size: 500px;
+      font-weight: 900;
+      color: rgba(196,154,46,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .vida .section-title { color: var(--cream); }
+    .vida .section-label { color: var(--gold); }
+
+    .vida-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .vida-text p {
+      color: #c9bba6;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .vida-text strong { color: var(--gold); font-weight: 600; }
+
+    .vida-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .fact-card {
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 8px 8px 0;
+      transition: background 0.3s;
+    }
+
+    .fact-card:hover { background: rgba(196,154,46,0.08); }
+
+    .fact-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .fact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .fact-body {
+      font-size: 0.92rem;
+      color: #9a8a75;
+      line-height: 1.6;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      background: var(--parchment);
+      position: relative;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 60px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--rust), var(--gold));
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideIn 0.6s forwards;
+    }
+
+    .tl-item:nth-child(1) { animation-delay: 0.1s; }
+    .tl-item:nth-child(2) { animation-delay: 0.2s; }
+    .tl-item:nth-child(3) { animation-delay: 0.3s; }
+    .tl-item:nth-child(4) { animation-delay: 0.4s; }
+    .tl-item:nth-child(5) { animation-delay: 0.5s; }
+    .tl-item:nth-child(6) { animation-delay: 0.6s; }
+    .tl-item:nth-child(7) { animation-delay: 0.7s; }
+    .tl-item:nth-child(8) { animation-delay: 0.8s; }
+
+    .tl-dot {
+      position: absolute;
+      left: -48px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--parchment);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .tl-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+
+    .tl-event {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      font-size: 0.95rem;
+      color: var(--sepia);
+      line-height: 1.6;
+    }
+
+    /* ── OBRAS ── */
+    .obras {
+      background: var(--cream);
+    }
+
+    .obras-intro {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 60px;
+      margin-bottom: 70px;
+      align-items: end;
+    }
+
+    .obras-intro p {
+      font-size: 1.1rem;
+      color: var(--sepia);
+    }
+
+    .stat-big {
+      text-align: right;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .book-card {
+      background: var(--ink);
+      padding: 40px 32px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .book-card:hover::before { transform: scaleX(1); }
+    .book-card:hover { background: #2d1f10; transform: translateY(-4px); }
+
+    .book-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .book-desc {
+      font-size: 0.88rem;
+      color: #7a6a55;
+      line-height: 1.65;
+    }
+
+    /* ── CURIOSIDADES ── */
+    .curiosidades {
+      background: var(--rust);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .curiosidades::after {
+      content: '⁜';
+      position: absolute;
+      right: 60px;
+      bottom: -80px;
+      font-size: 400px;
+      color: rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+
+    .curiosidades .section-label { color: rgba(255,255,255,0.5); }
+    .curiosidades .section-title { color: var(--cream); }
+
+    .cur-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .cur-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .cur-card:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(196,154,46,0.5);
+    }
+
+    .cur-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .cur-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cur-text {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.65;
+    }
+
+    /* ── FRASES ── */
+    .frases {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .frases-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-block {
+      padding: 60px 0;
+      border-bottom: 1px solid rgba(122,92,58,0.2);
+      position: relative;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+
+    .quote-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-block:last-child { border-bottom: none; }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .quote-obra {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--gold);
+    }
+
+    /* ── LEGADO ── */
+    .legado {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .legado .section-title { color: var(--cream); }
+
+    .legado-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(196,154,46,0.2);
+    }
+
+    .legado-col {
+      padding: 48px 36px;
+      border-right: 1px solid rgba(196,154,46,0.2);
+    }
+
+    .legado-col:last-child { border-right: none; }
+
+    .legado-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .legado-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .legado-text {
+      font-size: 0.92rem;
+      color: #8a7a65;
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0a07;
+      color: #4a3a28;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .footer-ornament {
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0.4;
+      letter-spacing: 1rem;
+      margin-bottom: 20px;
+    }
+
+    footer p { font-size: 0.85rem; line-height: 2; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes growLine {
+      from { width: 0; }
+      to   { width: 40px; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(26,20,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,154,46,0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left::after { display: none; }
+      .hero-right { display: none; }
+      .vida-grid, .obras-intro, .books-grid,
+      .cur-grid, .legado-cols { grid-template-columns: 1fr; }
+      .legado-col { border-right: none; border-bottom: 1px solid rgba(196,154,46,0.2); }
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 16px; }
+      .hero-left { padding: 120px 30px 80px; }
+      .container { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Machado <span>de Assis</span></div>
+  <ul class="nav-links">
+    <li><a href="#vida">Vida</a></li>
+    <li><a href="#cronologia">Cronologia</a></li>
+    <li><a href="#obras">Obras</a></li>
+    <li><a href="#curiosidades">Curiosidades</a></li>
+    <li><a href="#frases">Frases</a></li>
+    <li><a href="#legado">Legado</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">O Bruxo do Cosme Velho · 1839 – 1908</div>
+    <h1 class="hero-title">Machado<br><em>de Assis</em></h1>
+    <p class="hero-subtitle">O maior escritor da literatura brasileira</p>
+    <div class="hero-dates">
+      <div class="date-item">
+        <div class="date-label">Nascimento</div>
+        <div class="date-value">1839</div>
+      </div>
+      <div class="date-item">
+        <div class="date-label">Falecimento</div>
+        <div class="date-value">1908</div>
+      </div>
+      <div class="date-item">
+        <div class="date-label">Obras</div>
+        <div class="date-value">200+</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      ROLAR
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="portrait-placeholder">
+      <div class="portrait-silhouette">✍</div>
+      <div class="portrait-ornament"></div>
+      <p class="portrait-quote">"O que eu quero é contar a minha infância, não tal qual ela foi, mas tal qual eu a sonhei."</p>
+    </div>
+  </div>
+</header>
+
+<!-- VIDA -->
+<section class="vida" id="vida">
+  <div class="container">
+    <div class="section-label">Quem foi ele</div>
+    <h2 class="section-title">Uma <em>vida</em> extraordinária</h2>
+    <div class="vida-grid">
+      <div class="vida-text">
+        <p>Joaquim Maria Machado de Assis nasceu em <strong>21 de junho de 1839</strong> no morro do Livramento, no Rio de Janeiro. Filho de Francisco José de Assis, um mulato filho de escravos libertos, e Maria Leopoldina Machado da Câmara, uma portuguesa açoriana — sua origem humilde nunca o impediu de ascender ao topo da literatura brasileira.</p>
+        <p>Órfão de mãe aos três anos e de pai aos dez, Machado foi criado pela madrasta, Maria Inês, que o ensinou a ler. Autodidata por excelência, jamais frequentou uma universidade — mas aprendeu <strong>inglês, francês e latim</strong> por conta própria, devorou os clássicos e forjou um estilo absolutamente único.</p>
+        <p>Em 1869, casou-se com <strong>Carolina Augusta Xavier de Novais</strong>, a quem amou profundamente por 35 anos. A morte dela, em 1904, devastou-o. Ele canalizou a dor num dos sonetos mais belos da língua portuguesa: "A Carolina".</p>
+        <p>Fundou e presidiu a <strong>Academia Brasileira de Letras</strong> em 1897, sendo cognominado "o Bruxo do Cosme Velho" por seus contemporâneos, tamanha a genialidade de sua obra.</p>
+      </div>
+      <div class="vida-facts">
+        <div class="fact-card">
+          <div class="fact-num">FATO 01</div>
+          <div class="fact-title">Gagueira e Epilepsia</div>
+          <div class="fact-body">Machado sofreu de gagueira severa e epilepsia ao longo de toda a vida. As crises lhe causavam angústia, mas nunca o impediram de escrever. Alguns estudiosos acreditam que sua obsessão com a memória e o tempo deriva dessas experiências.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">FATO 02</div>
+          <div class="fact-title">Autodidata Genial</div>
+          <div class="fact-body">Sem instrução formal além do primário, Machado aprendeu sozinho quatro idiomas, leu Shakespeare no original e traduziu Edgar Allan Poe para o português. Tudo enquanto trabalhava como tipógrafo e jornalista para sobreviver.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">FATO 03</div>
+          <div class="fact-title">Funcionário Público</div>
+          <div class="fact-body">Por décadas trabalhou no Ministério da Agricultura, Comércio e Obras Públicas. Era pontual, discreto e respeitado. Escrevia seus romances e contos nas horas vagas, à noite, sem nunca revelar qual obra estava produzindo.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">FATO 04</div>
+          <div class="fact-title">Revolucionou Dois Estilos</div>
+          <div class="fact-body">Iniciou romantista e reinventou-se completamente: seus romances da "segunda fase" — a partir de Memórias Póstumas de Brás Cubas (1881) — inauguraram o Realismo no Brasil com ironia, metalinguagem e narrador não-confiável.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOLOGIA -->
+<section class="timeline-section" id="cronologia">
+  <div class="container">
+    <div class="section-label">Linha do tempo</div>
+    <h2 class="section-title">A trajetória de <em>um mestre</em></h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1839</div>
+        <div class="tl-event">Nascimento no Morro do Livramento</div>
+        <div class="tl-desc">Nasce Joaquim Maria Machado de Assis no Rio de Janeiro, filho de um pintor mulato e de uma lavadeira portuguesa.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1855</div>
+        <div class="tl-event">Primeira publicação</div>
+        <div class="tl-desc">Publica o poema "Ela" no jornal "A Marmota Fluminense". Tinha apenas 16 anos. Começa a trabalhar como tipógrafo na Imprensa Nacional.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1864</div>
+        <div class="tl-event">Crisálidas — primeiro livro</div>
+        <div class="tl-desc">Publica seu primeiro livro de poesia, inaugurando uma fase romântica que duraria cerca de 15 anos.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1869</div>
+        <div class="tl-event">Casamento com Carolina</div>
+        <div class="tl-desc">Casa-se com Carolina Augusta Xavier de Novais, irmã do poeta português Faustino Xavier de Novais. O amor entre os dois tornou-se lendário na história da literatura brasileira.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1881</div>
+        <div class="tl-event">Memórias Póstumas de Brás Cubas</div>
+        <div class="tl-desc">Publica o romance que revolucionaria a literatura brasileira e inauguraria o Realismo no país. O narrador-defunto é uma das criações mais ousadas da literatura universal.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1897</div>
+        <div class="tl-event">Fundação da ABL</div>
+        <div class="tl-desc">Funda e preside a Academia Brasileira de Letras, sendo eleito o primeiro presidente. Permaneceu no cargo até sua morte.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1904</div>
+        <div class="tl-event">Morte de Carolina</div>
+        <div class="tl-desc">Perde a companheira de 35 anos. A dor o domina; escreve o soneto "A Carolina" como homenagem eterna. Seus últimos anos são marcados por melancolia e isolamento.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1908</div>
+        <div class="tl-event">Morte em 29 de setembro</div>
+        <div class="tl-desc">Falece no Rio de Janeiro, aos 69 anos. O país inteiro lamentou. Seu velório reuniu personalidades de todas as esferas e sua obra permanece viva como nunca.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBRAS -->
+<section class="obras" id="obras">
+  <div class="container">
+    <div class="obras-intro">
+      <div>
+        <div class="section-label">Produção literária</div>
+        <h2 class="section-title">As <em>obras</em> imortais</h2>
+        <p>Machado produziu romances, contos, poesia, teatro, crônicas e crítica literária. Sua segunda fase literária é considerada a mais significativa — marcada por ironia, pessimismo filosófico e profunda análise da psicologia humana.</p>
+      </div>
+      <div class="stat-big">
+        <div class="stat-num">9</div>
+        <div class="stat-label">romances publicados</div>
+      </div>
+    </div>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-year">1881</div>
+        <div class="book-title">Memórias Póstumas de Brás Cubas</div>
+        <div class="book-desc">Narrado por um defunto, é considerado o marco do Realismo brasileiro. Brás Cubas conta sua vida após a morte com ironia e ceticismo radicais. Uma revolução literária sem precedentes no Brasil.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-year">1891</div>
+        <div class="book-title">Quincas Borba</div>
+        <div class="book-desc">Rubião herda uma fortuna e a filosofia do "Humanitismo" do excêntrico Quincas Borba. Uma sátira feroz à ambição, à loucura e à sociedade brasileira do Segundo Reinado.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-year">1899</div>
+        <div class="book-title">Dom Casmurro</div>
+        <div class="book-desc">Bentinho e Capitu. Traiu ou não traiu? O romance mais debatido da literatura brasileira explora a memória, o ciúme e a subjetividade de forma magistral. Capitu é um enigma eterno.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-year">1904</div>
+        <div class="book-title">Esaú e Jacó</div>
+        <div class="book-desc">Dois irmãos gêmeos, Pedro e Paulo, simbolizam forças opostas da história brasileira. Uma reflexão sobre identidade, política e o fim do Império e início da República.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-year">1908</div>
+        <div class="book-title">Memorial de Aires</div>
+        <div class="book-desc">Último romance, publicado no ano de sua morte. O conselheiro Aires narra em diário um amor crepuscular. É o livro mais intimista e melancólico de Machado, escrito após a morte de Carolina.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-year">1896–1906</div>
+        <div class="book-title">Histórias sem Data & Papéis Avulsos</div>
+        <div class="book-desc">Seus contos são considerados entre os melhores da língua portuguesa. "O Alienista", "A Cartomante", "Missa do Galo" — obras que revelam a crueldade e a complexidade do ser humano em poucas páginas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURIOSIDADES -->
+<section class="curiosidades" id="curiosidades">
+  <div class="container">
+    <div class="section-label">Você sabia?</div>
+    <h2 class="section-title">Curiosidades <em>fascinantes</em></h2>
+    <div class="cur-grid">
+      <div class="cur-card">
+        <span class="cur-icon">🧠</span>
+        <div class="cur-title">O mistério da identidade racial</div>
+        <div class="cur-text">Machado era mestiço, mas raramente falou sobre sua origem racial em vida. Sua aparência física e identidade foram alvo de debates intensos por décadas. Hoje, ele é celebrado como ícone negro da literatura brasileira — e seu retrato apareceu na nota de R$50.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">📖</span>
+        <div class="cur-title">Criou o narrador não-confiável no Brasil</div>
+        <div class="cur-text">Décadas antes de o conceito ser formalizado pela crítica literária, Machado já usava narradores que mentem para o leitor. Brás Cubas e Bentinho (Dom Casmurro) são exemplos perfeitos de vozes que não devem ser tomadas ao pé da letra.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">🌍</span>
+        <div class="cur-title">Nunca saiu do Brasil</div>
+        <div class="cur-text">Apesar de dominar literaturas inglesa, francesa e portuguesa, de traduzir Shakespeare e Dickens, Machado nunca viajou ao exterior. Toda sua visão de mundo foi construída a partir de livros lidos no Rio de Janeiro — e da observação aguda da sociedade ao seu redor.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">💌</span>
+        <div class="cur-title">A carta de amor mais famosa</div>
+        <div class="cur-text">O amor por Carolina era correspondido com igual intensidade. Os dois trocaram centenas de cartas ao longo de décadas. Quando ela morreu, Machado disse: "Era a companheira de trinta e cinco anos, era a amiga e a confidente". Não voltou a escrever por meses.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">🏛️</span>
+        <div class="cur-title">Fundou a ABL do zero</div>
+        <div class="cur-text">A Academia Brasileira de Letras foi criada por Machado e um grupo de intelectuais em 1897, inspirados na Academia Francesa. Ele escolheu pessoalmente os 40 patronos (escritores mortos que dariam nome às cadeiras) e foi eleito presidente unânime.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">🎭</span>
+        <div class="cur-title">Pioneiro do teatro e da crítica</div>
+        <div class="cur-text">Machado escreveu mais de uma dezena de peças teatrais e foi um dos mais respeitados críticos literários do Brasil do século XIX. Suas resenhas demoliam ou consagravam carreiras — sempre com elegância e precisão cirúrgica.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">🦅</span>
+        <div class="cur-title">"Bruxo do Cosme Velho"</div>
+        <div class="cur-text">O apelido veio de seus contemporâneos, espantados com a profundidade e a "magia" de sua escrita. Cosme Velho era o bairro do Rio onde ele morava — e onde escreveu a maior parte de sua obra madura. A casa ainda existe.</div>
+      </div>
+      <div class="cur-card">
+        <span class="cur-icon">⚡</span>
+        <div class="cur-title">Reconhecimento tardio no exterior</div>
+        <div class="cur-text">Susan Sontag chamou Machado de "o maior escritor do hemisfério ocidental do século XIX". Harold Bloom o incluiu entre os maiores gênios da literatura universal. Mas o reconhecimento internacional pleno só veio décadas após sua morte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRASES -->
+<section class="frases" id="frases">
+  <div class="container">
+    <div class="section-label" style="text-align:center;">Sabedoria imortal</div>
+    <h2 class="section-title" style="text-align:center;">As <em>palavras</em> que ficaram</h2>
+    <div class="frases-wrapper">
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Nada se emparelha à covardia dos que fingem timidez.</p>
+        <div class="quote-obra">Dom Casmurro</div>
+      </div>
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">A vida é tão bela que a própria ideia de morrer tem de ser concebida com alegria.</p>
+        <div class="quote-obra">Memórias Póstumas de Brás Cubas</div>
+      </div>
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Não há luneta para penetrar o infinito mistério do coração humano.</p>
+        <div class="quote-obra">Quincas Borba</div>
+      </div>
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Cada estação da vida é uma edição que corrige a anterior e que será corrigida também, até a edição definitiva, que o editor dá de graça aos vermes.</p>
+        <div class="quote-obra">Memórias Póstumas de Brás Cubas</div>
+      </div>
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">O amor é assim: não resiste nem à confiança nem à desconfiança.</p>
+        <div class="quote-obra">Dom Casmurro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGADO -->
+<section class="legado" id="legado">
+  <div class="container">
+    <div class="section-label">Impacto eterno</div>
+    <h2 class="section-title">O <em>legado</em> de um gênio</h2>
+    <div style="margin-bottom: 60px;">
+      <p style="color:#8a7a65; max-width:700px; font-size:1.05rem; line-height:1.8;">Machado de Assis deixou uma herança literária sem paralelo na América Latina. Sua influência se estende por gerações de escritores brasileiros e seu reconhecimento internacional cresce a cada década.</p>
+    </div>
+    <div class="legado-cols">
+      <div class="legado-col">
+        <div class="legado-num">9</div>
+        <div class="legado-label">romances</div>
+        <div class="legado-text">De A Mão e a Luva (1874) a Memorial de Aires (1908), cada romance marcou uma fase e um aperfeiçoamento constante da arte narrativa.</div>
+      </div>
+      <div class="legado-col">
+        <div class="legado-num">200+</div>
+        <div class="legado-label">contos publicados</div>
+        <div class="legado-text">Seus contos são estudados em universidades do mundo todo. Traduções existem em mais de 30 idiomas, incluindo japonês, árabe e hebraico.</div>
+      </div>
+      <div class="legado-col">
+        <div class="legado-num">1897</div>
+        <div class="legado-label">Fundação da ABL</div>
+        <div class="legado-text">A Academia Brasileira de Letras, que ele presidiu até a morte, é hoje a principal instituição da língua portuguesa no Brasil — um legado institucional vivo.</div>
+      </div>
+    </div>
+    <div style="margin-top: 60px; padding: 48px; border: 1px solid rgba(196,154,46,0.2); text-align:center;">
+      <p style="font-family:'Playfair Display',serif; font-size:1.5rem; font-style:italic; color:var(--cream); line-height:1.6; max-width:700px; margin:0 auto;">"Machado de Assis é, simplesmente, o maior escritor do hemisfério ocidental do século XIX."</p>
+      <p style="margin-top:20px; font-family:'Bebas Neue',sans-serif; letter-spacing:0.2em; font-size:0.75rem; color:var(--gold);">Susan Sontag — Escritora e crítica norte-americana</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-ornament">✦ ✦ ✦</div>
+  <p>Joaquim Maria Machado de Assis</p>
+  <p>21 de junho de 1839 · Rio de Janeiro · 29 de setembro de 1908</p>
+  <p style="margin-top:20px; font-style:italic;">"O que fui, o que fiz, o que sonhei — isso fica."</p>
+</footer>
+
+<script>
+  // Intersection Observer for quote animations
+  const quotes = document.querySelectorAll('.quote-block');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => observer.observe(q));
+
+  // Smooth nav hide/show
+  let lastY = 0;
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.style.opacity = y > lastY && y > 100 ? '0' : '1';
+    nav.style.transform = y > lastY && y > 100 ? 'translateY(-100%)' : 'translateY(0)';
+    nav.style.transition = 'opacity 0.3s, transform 0.3s';
+    lastY = y;
+  });
+</script>
+</body>
+</html>
